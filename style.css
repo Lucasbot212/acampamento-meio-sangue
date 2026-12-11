@@ -1,0 +1,545 @@
+/* =========================================
+1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul-principal: #101B30;
+    --azul-secundario: #172A43;
+    --dourado: #D9B76E;
+    --dourado-escuro: #B38A43;
+    --pergaminho: #E9DFC8;
+    --texto-claro: #F5F1E8;
+    --verde-floresta: #243B35;
+}
+
+/* =========================================
+2. CORPO DA PÁGINA
+========================================= */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--texto-claro);
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(47, 72, 105, 0.45),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #0A1221,
+            var(--azul-principal),
+            #172A43
+        );
+}
+
+/* =========================================
+3. CABEÇALHO
+========================================= */
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    color: var(--dourado);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #C8C4B9;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+4. CONTEÚDO PRINCIPAL
+========================================= */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* =========================================
+5. TELA INICIAL E CARDS PRINCIPAIS
+========================================= */
+
+#inicio,
+#resultado {
+    width: 100%;
+    max-width: 680px;
+    padding: 55px 40px;
+    text-align: center;
+    background: rgba(23, 42, 67, 0.85);
+    border: 1px solid rgba(217, 183, 110, 0.5);
+    border-radius: 12px;
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.4),
+        inset 0 0 30px rgba(217, 183, 110, 0.04);
+}
+
+#inicio h2 {
+    color: var(--dourado);
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+#inicio p {
+    color: var(--pergaminho);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+6. BOTÃO PRINCIPAL
+========================================= */
+
+button {
+    margin-top: 25px;
+    padding: 16px 30px;
+    border: 1px solid var(--dourado);
+    border-radius: 6px;
+    background: linear-gradient(
+        135deg,
+        var(--dourado),
+        var(--dourado-escuro)
+    );
+    color: var(--azul-principal);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(217, 183, 110, 0.25);
+    background: var(--pergaminho);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--pergaminho);
+    outline-offset: 4px;
+}
+
+/* =========================================
+7. TELA DO QUIZ
+========================================= */
+
+#quiz {
+    width: 100%;
+    max-width: 750px;
+    padding: 45px 35px;
+    background: rgba(23, 42, 67, 0.85);
+    border: 1px solid rgba(217, 183, 110, 0.5);
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+#progresso {
+    color: var(--dourado);
+    font-size: 0.95rem;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.barra-progresso-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(16, 27, 48, 0.9);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 1px solid rgba(217, 183, 110, 0.25);
+}
+
+#barra-progresso {
+    width: 2.5%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--dourado-escuro), var(--dourado));
+    transition: width 0.35s ease;
+}
+
+#quiz h2 {
+    color: var(--pergaminho);
+    font-size: 1.55rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+#alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.alternativa {
+    width: 100%;
+    margin: 0;
+    padding: 18px 20px;
+    text-align: left;
+    line-height: 1.5;
+    background: rgba(16, 27, 48, 0.8);
+    color: var(--pergaminho);
+    border: 1px solid rgba(217, 183, 110, 0.3);
+    border-radius: 8px;
+}
+
+.alternativa:hover:not(:disabled) {
+    background: rgba(217, 183, 110, 0.15);
+    color: var(--dourado);
+    transform: translateX(5px);
+}
+
+.alternativa:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+/* =========================================
+8. TELA DE RESULTADO
+========================================= */
+
+.subtitulo-resultado {
+    color: #C8C4B9;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+#titulo-deus {
+    color: var(--dourado);
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    margin-bottom: 18px;
+}
+
+.nota-especial {
+    background: rgba(217, 183, 110, 0.12);
+    border-left: 3px solid var(--dourado);
+    color: var(--dourado);
+    font-style: italic;
+    padding: 12px 16px;
+    margin: 0 auto 20px auto;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.5;
+}
+
+.essencia-deus {
+    color: var(--pergaminho);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.detalhes-resultado {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.card-detalhe {
+    background: rgba(16, 27, 48, 0.75);
+    border: 1px solid rgba(217, 183, 110, 0.3);
+    border-radius: 8px;
+    padding: 18px 15px;
+}
+
+.card-detalhe h3 {
+    color: var(--dourado);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.card-detalhe p {
+    color: var(--pergaminho);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* =========================================
+9. RODAPÉ & UTILITÁRIOS
+========================================= */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #A9B0BB;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(217, 183, 110, 0.2);
+}
+
+.escondido {
+    display: none !important;
+}
+
+/* =========================================
+10. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+    }
+
+    #inicio,
+    #quiz,
+    #resultado {
+        padding: 35px 22px;
+    }
+
+    #inicio h2 {
+        font-size: 1.6rem;
+    }
+
+    #quiz h2 {
+        font-size: 1.3rem;
+    }
+
+    .detalhes-resultado {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+11. FUNDO DO OLIMPO E CENA DO QUÍRON
+========================================= */
+
+body {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10, 18, 33, 0.80),
+            rgba(16, 27, 48, 0.84),
+            rgba(23, 42, 67, 0.86)
+        ),
+        url("assets/images/imagesolimpianos/Escadariaolimpos1.jpg") center / cover no-repeat fixed;
+    transition: background 0.8s ease;
+}
+
+.palco-quiron {
+    width: 100%;
+    max-width: 300px;
+    height: 360px;
+    margin: 0 auto 22px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--dourado);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    background: var(--azul-principal);
+}
+
+#img-quiron {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.galopando {
+    animation: chegadaGalope 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes chegadaGalope {
+    0% {
+        opacity: 0;
+        transform: translateX(-90px) scale(0.88);
+    }
+    25% {
+        opacity: 1;
+        transform: translateX(-45px) translateY(-6px) scale(0.93);
+    }
+    50% {
+        transform: translateX(-20px) translateY(0) scale(0.96);
+    }
+    75% {
+        transform: translateX(-6px) translateY(-4px) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+    }
+}
+
+.caixa-dialogo {
+    background: rgba(10, 18, 33, 0.85);
+    border: 1px solid rgba(217, 183, 110, 0.45);
+    border-left: 4px solid var(--dourado);
+    border-radius: 8px;
+    padding: 18px 22px;
+    text-align: left;
+    min-height: 115px;
+}
+
+.nome-personagem {
+    display: block;
+    color: var(--dourado);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+#fala-quiron {
+    color: var(--pergaminho);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* =========================================
+12. MOLDURA E TEMAS VISUAIS DOS 20 DEUSES
+========================================= */
+
+#resultado {
+    --cor-tema: #D9B76E;
+    --cor-tema-escuro: #B38A43;
+    --brilho-tema: rgba(217, 183, 110, 0.45);
+    --fundo-tema: rgba(23, 42, 67, 0.90);
+
+    background: var(--fundo-tema);
+    border: 2px solid var(--cor-tema);
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.6),
+        0 0 35px var(--brilho-tema);
+    transition: all 0.7s ease;
+}
+
+#resultado #titulo-deus {
+    color: var(--cor-tema);
+    text-shadow: 0 0 18px var(--brilho-tema);
+}
+
+#resultado .card-detalhe {
+    border-color: var(--cor-tema);
+}
+
+#resultado .card-detalhe h3 {
+    color: var(--cor-tema);
+}
+
+.moldura-deus {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 22px auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--cor-tema), var(--cor-tema-escuro));
+    box-shadow:
+        0 0 32px var(--brilho-tema),
+        inset 0 0 12px rgba(10, 18, 33, 0.6);
+    animation: surgirDivindade 0.85s ease-out forwards;
+}
+
+#imagem-deus {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    background-color: var(--azul-principal);
+}
+
+@keyframes surgirDivindade {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Paletas exclusivas por divindade */
+#resultado[data-deus="Zeus"]      { --cor-tema: #60A5FA; --cor-tema-escuro: #1D4ED8; --brilho-tema: rgba(96, 165, 250, 0.55); --fundo-tema: rgba(15, 29, 58, 0.92); }
+#resultado[data-deus="Hera"]      { --cor-tema: #FBBF24; --cor-tema-escuro: #92400E; --brilho-tema: rgba(251, 191, 36, 0.50); --fundo-tema: rgba(34, 24, 52, 0.92); }
+#resultado[data-deus="Poseidon"]  { --cor-tema: #2DD4BF; --cor-tema-escuro: #0F766E; --brilho-tema: rgba(45, 212, 191, 0.50); --fundo-tema: rgba(11, 39, 48, 0.92); }
+#resultado[data-deus="Deméter"]   { --cor-tema: #4ADE80; --cor-tema-escuro: #15803D; --brilho-tema: rgba(74, 222, 128, 0.45); --fundo-tema: rgba(18, 39, 28, 0.92); }
+#resultado[data-deus="Ares"]      { --cor-tema: #F87171; --cor-tema-escuro: #991B1B; --brilho-tema: rgba(248, 113, 113, 0.55); --fundo-tema: rgba(48, 16, 20, 0.92); }
+#resultado[data-deus="Atena"]     { --cor-tema: #CBD5E1; --cor-tema-escuro: #475569; --brilho-tema: rgba(203, 213, 225, 0.45); --fundo-tema: rgba(22, 32, 48, 0.92); }
+#resultado[data-deus="Apolo"]     { --cor-tema: #FDE047; --cor-tema-escuro: #CA8A04; --brilho-tema: rgba(253, 224, 71, 0.55); --fundo-tema: rgba(46, 35, 14, 0.92); }
+#resultado[data-deus="Ártemis"]   { --cor-tema: #E2E8F0; --cor-tema-escuro: #64748B; --brilho-tema: rgba(226, 232, 240, 0.55); --fundo-tema: rgba(16, 24, 42, 0.94); }
+#resultado[data-deus="Hefesto"]   { --cor-tema: #FB923C; --cor-tema-escuro: #9A3412; --brilho-tema: rgba(251, 146, 60, 0.55); --fundo-tema: rgba(44, 22, 14, 0.92); }
+#resultado[data-deus="Afrodite"]  { --cor-tema: #F472B6; --cor-tema-escuro: #BE185D; --brilho-tema: rgba(244, 114, 182, 0.50); --fundo-tema: rgba(46, 19, 36, 0.92); }
+#resultado[data-deus="Hermes"]    { --cor-tema: #38BDF8; --cor-tema-escuro: #0369A1; --brilho-tema: rgba(56, 189, 248, 0.48); --fundo-tema: rgba(16, 34, 52, 0.92); }
+#resultado[data-deus="Dionísio"]  { --cor-tema: #C084FC; --cor-tema-escuro: #6B21A8; --brilho-tema: rgba(192, 132, 252, 0.50); --fundo-tema: rgba(36, 16, 52, 0.92); }
+#resultado[data-deus="Hades"]     { --cor-tema: #A78BFA; --cor-tema-escuro: #312E81; --brilho-tema: rgba(139, 92, 246, 0.50); --fundo-tema: rgba(14, 12, 26, 0.95); }
+#resultado[data-deus="Íris"]      { --cor-tema: #67E8F9; --cor-tema-escuro: #0E7490; --brilho-tema: rgba(103, 232, 249, 0.50); --fundo-tema: rgba(18, 36, 48, 0.92); }
+#resultado[data-deus="Hipnos"]    { --cor-tema: #818CF8; --cor-tema-escuro: #3730A3; --brilho-tema: rgba(129, 140, 248, 0.45); --fundo-tema: rgba(17, 20, 44, 0.93); }
+#resultado[data-deus="Nêmesis"]   { --cor-tema: #94A3B8; --cor-tema-escuro: #1E293B; --brilho-tema: rgba(148, 163, 184, 0.45); --fundo-tema: rgba(18, 20, 26, 0.94); }
+#resultado[data-deus="Nike"]      { --cor-tema: #FACC15; --cor-tema-escuro: #A16207; --brilho-tema: rgba(250, 204, 21, 0.55); --fundo-tema: rgba(42, 33, 14, 0.92); }
+#resultado[data-deus="Hebe"]      { --cor-tema: #FDA4AF; --cor-tema-escuro: #E11D48; --brilho-tema: rgba(253, 164, 175, 0.48); --fundo-tema: rgba(44, 22, 30, 0.92); }
+#resultado[data-deus="Tique"]     { --cor-tema: #34D399; --cor-tema-escuro: #047857; --brilho-tema: rgba(52, 211, 153, 0.48); --fundo-tema: rgba(14, 38, 32, 0.92); }
+#resultado[data-deus="Hécate"]    { --cor-tema: #E879F9; --cor-tema-escuro: #86198F; --brilho-tema: rgba(232, 121, 249, 0.52); --fundo-tema: rgba(34, 13, 44, 0.94); }
+
+
+/*========================================================
+    13. BOTÕES DE COMPARTILHAR E BAIXAR CARD
+========================================================*/
+
+.acoes-resultado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 24px 0 12px 0;
+}
+
+.acoes-resultado button {
+    flex: 1 1 210px;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, backgroud 0.2s ease;
+}
+
+#btn-baixar-card {
+    background: var(--cor-tema, var(--dourado));
+    color: #0A1221;
+    border: none;
+    box-shadow: 0 4px 16px var(--brilho-tema, rgba(217, 183, 110, 0.35));
+}
+
+#btn-compartilhar-card {
+    background: rgba(10, 18, 33, 0.85);
+    color: var(--cor-tema, var(--dourado));
+    border: 1.5px solid var(--cor-tema, var(--dourado));
+}
+
+.acoes-resultado button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px var(--brilho-tema, rgba(217, 183, 110, 0.5));
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubra qual a divindade grega é seu pai ou sua mãe no Acampamento Meio-Sangue">
+    <title>Descubra seu Chalé | Acampamento Meio-Sangue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Acampamento Meio-Sangue</h1>
+        <p>Descubra sua origem divina.</p>
+    </header>
+
+    <main>
+        <!-- Tela Inicial com Quiron -->
+        <section id="inicio">
+            <!-- Etapa 1: Libera o áudio do navegador-->
+             <div id="portao-acampamento">
+                <h2>Fronteira do Acampamento Meio-Sangue</h2>
+                <p>
+                    Você atravessou o Pinheiro de Thalia. Passos pesados e cascos galopando ecoam pela colina...
+                </p>
+                <button id="btn-entrar-acampamento">
+                    Aproximar-se da Casa Grande
+                </button>
+             </div>
+
+             <!-- Etapa2: Chegada do Quíron e diálogo-->
+              <div id="cena-quiron" class="escondido">
+                <div class="palco-quiron">
+                    <img id="img-quiron" src="assets/images/imagesolimpianos/Quiron-galopando.jpeg" alt="Quiron, Diretor de Atividades">
+                </div>
+
+                <div class="caixa-dialogo">
+                    <span class="nome-personagem">Quíron . Diretor de Atividades</span>
+                    <p id="fala-quiron"></p>
+                </div>
+
+                <button id="btn-iniciar" class="escondido">
+                    Descobrir minha origem
+                </button>
+              </div>
+        </section>
+
+        <!-- Tela do Quiz -->
+        <section id="quiz" class="escondido">
+            <div id="progresso">
+                Pergunta 1 de 40
+            </div>
+
+            <div class="barra-progresso-container">
+                <div id="barra-progresso"></div>
+            </div>
+
+            <h2 id="pergunta">
+                Carregando pergunta...
+            </h2>
+
+            <div id="alternativas">
+                <!-- As alternativas serão criadas pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Tela de Resultado -->
+        <section id="resultado" class="escondido">
+            <div class="moldura-deus">
+                <img id="imagem-deus" src="" alt="Retrato da divindade">
+            </div>
+            <p class="subtitulo-resultado">Os deuses reivindicaram você...</p>
+
+            <h2 id="titulo-deus">Filho(a) de ...</h2>
+
+            <p id="nota-especial" class="nota-especial escondido"></p>
+
+            <p id="essencia-deus" class="essencia-deus"></p>
+
+            <div class="detalhes-resultado">
+                <div class="card-detalhe">
+                    <h3>Afinidades Secundárias</h3>
+                    <p id="afinidades-secundarias"></p>
+                </div>
+
+                <div class="card-detalhe">
+                    <h3>Tipo MBTI</h3>
+                    <p id="tipo-mbti"></p>
+                </div>
+            </div>
+
+            <!--Botão para Compartilhar e Baixar-->
+
+            <div class="acoes-resultado">
+                <button id="btn-baixar-card" type="button">
+                    Baixar Card do Meu Chalé
+                </button>
+                <button id="btn-compartilhar-card" type="button">
+                    Compartilhar Resultado
+                </button>
+            </div>
+
+            <button id="btn-reiniciar">
+                Refazer o teste
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Uma jornada pela mitologia grega.</p>
+    </footer>
+
+</body>
+</html>
